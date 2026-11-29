@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Spoke & Sprocket - stylesheet
+   Sections: 1 Tokens, 2 Base, 3 Layout, 4 Header, 5 Hero, 6 Sections,
+   7 Services, 8 Bikes, 9 Process and reviews, 10 Contact form, 11 Footer,
+   12 Responsive, 13 Reduced motion
+   ========================================================================== */
+
+/* 1. Tokens ------------------------------------------------------------- */
+:root {
+  --paper: #eef2ef;
+  --tint: #e2e9e5;
+  --surface: #ffffff;
+  --ink: #172b2a;
+  --muted: #4b5f5c;
+  --teal: #0e6b65;
+  --teal-dark: #0a4f4b;
+  --orange: #c2410c;
+  --orange-dark: #9a3412;
+  --rule: #c9d3cf;
+  --steel: #8a9a97;
+  --error: #b42318;
+  --ok: #166534;
+
+  --font-head: "Bitter", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4.5rem;
+
+  --radius: 6px;
+  --shadow: 0 1px 0 rgba(23, 43, 42, 0.06), 0 8px 24px -12px rgba(23, 43, 42, 0.25);
+  --header-h: 4.25rem;
+}
+
+/* 2. Base --------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.12; margin: 0 0 var(--space-2); letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.5rem, 1.2rem + 5.2vw, 4.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.7rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0 0 var(--space-2); }
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--teal-dark); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 3px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link {
+  position: absolute; left: var(--space-2); top: -4rem; z-index: 100;
+  background: var(--ink); color: #fff; padding: 0.6rem 1rem; border-radius: var(--radius);
+}
+.skip-link:focus { top: var(--space-2); }
+
+/* 3. Layout ------------------------------------------------------------- */
+.container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.section { padding-block: var(--space-5); }
+.section-tint { background: var(--tint); }
+.section-head { max-width: 40rem; margin-bottom: var(--space-4); }
+.section-head p { color: var(--muted); font-size: 1.125rem; margin: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font: 700 1rem/1 var(--font-body);
+  padding: 0.95rem 1.5rem; border-radius: 999px; border: 2px solid transparent;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn-accent { background: var(--orange); color: #fff; }
+.btn-accent:hover { background: var(--orange-dark); color: #fff; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: #fff; }
+.btn-outline { background: transparent; color: var(--teal); border-color: var(--teal); }
+.btn-outline:hover { background: var(--teal); color: #fff; }
+.btn-small { padding: 0.65rem 1.1rem; font-size: 0.9375rem; }
+.btn-block { width: 100%; }
+
+/* 4. Header ------------------------------------------------------------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50; height: var(--header-h);
+  background: rgba(238, 242, 239, 0.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.header-row { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 2.4rem; height: 2.4rem; color: var(--teal); }
+.brand-name { font: 800 1.3rem/1 var(--font-head); letter-spacing: -0.01em; }
+
+.site-nav { display: flex; align-items: center; gap: var(--space-3); }
+.site-nav ul { display: flex; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+.site-nav li a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+.site-nav li a:hover { border-bottom-color: var(--rule); }
+.site-nav li a.is-current { border-bottom-color: var(--orange); }
+
+.nav-toggle { display: none; background: none; border: 0; width: 2.75rem; height: 2.75rem; cursor: pointer; border-radius: var(--radius); }
+.bars, .bars::before, .bars::after { display: block; width: 1.5rem; height: 2px; background: var(--ink); position: relative; transition: transform 0.2s, background-color 0.2s; }
+.bars { margin: auto; }
+.bars::before, .bars::after { content: ""; position: absolute; left: 0; }
+.bars::before { top: -7px; } .bars::after { top: 7px; }
+.nav-toggle[aria-expanded="true"] .bars { background: transparent; }
+.nav-toggle[aria-expanded="true"] .bars::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .bars::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* 5. Hero --------------------------------------------------------------- */
+.hero { padding-block: var(--space-5) var(--space-5); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-4); align-items: center; }
+.status {
+  display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: var(--space-3);
+  padding: 0.35rem 0.9rem; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--surface); font-size: 0.9375rem; font-weight: 500;
+}
+.status::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--steel); }
+.status.is-open::before { background: var(--ok); }
+.status.is-closed::before { background: var(--orange); }
+.lead { font-size: 1.25rem; color: var(--muted); max-width: 34rem; margin-bottom: var(--space-3); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.promises li { position: relative; padding-left: 1.9rem; font-weight: 500; }
+.promises li::before {
+  content: ""; position: absolute; left: 0; top: 0.35em; width: 1.1rem; height: 0.6rem;
+  border-left: 3px solid var(--teal); border-bottom: 3px solid var(--teal); transform: rotate(-45deg) scale(0.9);
+}
+
+.hero-art {
+  position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center;
+  color: var(--paper); background-color: var(--teal);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.6px, transparent 1.8px);
+  background-size: 24px 24px;
+  border-radius: 28px 4px 28px 4px; overflow: hidden;
+}
+.hero-art::after { /* floor line under the bike */
+  content: ""; position: absolute; left: 8%; right: 8%; bottom: 24%; border-top: 3px solid rgba(255, 255, 255, 0.35);
+}
+.hero-bike { width: 88%; margin-top: 6%; position: relative; z-index: 1; }
+.hero-tag {
+  position: absolute; left: 1.1rem; bottom: 1rem; margin: 0; z-index: 2;
+  background: var(--paper); color: var(--ink); font-weight: 700; font-size: 0.875rem;
+  padding: 0.3rem 0.7rem; border-radius: 3px;
+}
+/* The one animated moment on the page: the wheels spin up once on load. */
+.hero-bike .wheel { transform-box: fill-box; transform-origin: center; animation: spin-up 3.2s cubic-bezier(0.15, 0.6, 0.25, 1) 0.2s 1 both; }
+@keyframes spin-up { from { transform: rotate(-720deg); } to { transform: rotate(0deg); } }
+
+/* 6. Sections ----------------------------------------------------------- */
+/* (shared styles are in the Layout block above) */
+
+/* 7. Services ----------------------------------------------------------- */
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--space-3); }
+.service {
+  display: flex; flex-direction: column; background: var(--surface);
+  border: 1px solid var(--rule); border-top: 5px solid var(--teal);
+  border-radius: 0 0 var(--radius) var(--radius); padding: var(--space-3);
+  transition: border-color 0.2s;
+}
+.service:hover { border-top-color: var(--orange); }
+.service p:not(.price) { color: var(--muted); flex: 1; }
+.price { margin: var(--space-2) 0 0; font: 800 1.5rem/1 var(--font-head); color: var(--ink); }
+.price span { font: 500 0.9375rem/1 var(--font-body); color: var(--muted); margin-right: 0.15rem; }
+
+/* 8. Bikes -------------------------------------------------------------- */
+.filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: var(--space-3); }
+.chip {
+  font: 500 1rem/1 var(--font-body); padding: 0.7rem 1.2rem; border-radius: 999px;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+}
+.chip:hover { background: var(--surface); }
+.chip.is-active { background: var(--ink); color: #fff; }
+
+.bike-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-3); }
+.bike { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.bike[hidden] { display: none; }
+.bike-art {
+  color: var(--ink); padding: var(--space-3) var(--space-3) var(--space-2);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(23, 43, 42, 0.16) 1.4px, transparent 1.6px); background-size: 20px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.bike-body { padding: var(--space-3); display: flex; flex-direction: column; flex: 1; }
+.bike-body h3 { margin-bottom: 0.25rem; }
+.bike-meta { color: var(--muted); font-size: 0.9375rem; flex: 1; }
+.bike-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-1); }
+.bike-foot .price { margin: 0; font-size: 1.35rem; }
+.empty { margin-top: var(--space-3); color: var(--muted); font-weight: 500; }
+
+/* 9. Process and reviews ------------------------------------------------ */
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.steps li { counter-increment: step; position: relative; padding-top: 3.6rem; border-top: 3px solid var(--ink); }
+.steps li::before {
+  content: counter(step); position: absolute; top: 0.9rem; left: 0;
+  font: 800 2.2rem/1 var(--font-head); color: var(--teal);
+}
+.steps p { color: var(--muted); }
+
+.quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--space-3); }
+.quote { margin: 0; padding-left: var(--space-3); border-left: 4px solid var(--teal); }
+.quote blockquote { margin: 0 0 var(--space-1); font: 600 1.2rem/1.45 var(--font-head); }
+.quote figcaption { color: var(--muted); font-weight: 500; }
+.sample-note { margin: var(--space-3) 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* 10. Contact form ------------------------------------------------------ */
+.contact-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: var(--space-4); align-items: start; }
+.contact-info > p { color: var(--muted); font-size: 1.125rem; }
+.details { margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); }
+.details div { padding-top: var(--space-2); border-top: 1px solid var(--rule); }
+.details dt { font-weight: 700; margin-bottom: 0.1rem; }
+.details dd { margin: 0; color: var(--muted); }
+
+.form-wrap { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--space-4); box-shadow: var(--shadow); }
+.field { margin-bottom: 0.25rem; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+label { display: block; font-weight: 700; margin-bottom: 0.35rem; font-size: 0.9375rem; }
+.optional { font-weight: 400; color: var(--muted); margin-left: 0.3rem; }
+input, select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--steel); border-radius: var(--radius); padding: 0.75rem 0.9rem;
+}
+textarea { resize: vertical; min-height: 6rem; }
+input:hover, select:hover, textarea:hover { border-color: var(--ink); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; }
+.field.has-error input, .field.has-error select { border-color: var(--error); background: #fff5f4; }
+/* The error line always keeps its height, so showing a message never moves the page. */
+.error { color: var(--error); font-size: 0.9rem; font-weight: 500; margin: 0.3rem 0 0; min-height: 1.4rem; line-height: 1.4rem; }
+.counter { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); text-align: right; }
+
+.success { text-align: left; }
+.success[hidden] { display: none; }
+.success h3 { color: var(--ok); font-size: 1.6rem; }
+.success p { color: var(--muted); font-size: 1.125rem; }
+
+/* 11. Footer & back to top --------------------------------------------- */
+.site-footer { background: var(--ink); color: #d7e2de; padding-block: var(--space-4); }
+.footer-row { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center; }
+.footer-brand { font: 800 1.3rem/1 var(--font-head); color: #fff; margin: 0; }
+.footer-note, .footer-copy { margin: 0; font-size: 0.9375rem; }
+.to-top {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; width: 3rem; height: 3rem; border-radius: 50%;
+  display: grid; place-items: center; border: 0; background: var(--teal); color: #fff; cursor: pointer; box-shadow: var(--shadow);
+}
+.to-top:hover { background: var(--teal-dark); }
+.to-top[hidden] { display: none; }
+
+/* 12. Responsive -------------------------------------------------------- */
+@media (max-width: 62rem) {
+  .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+  .hero-art { max-width: 34rem; aspect-ratio: 5 / 4; }
+  .steps { grid-template-columns: 1fr; }
+  .footer-row { grid-template-columns: 1fr; gap: var(--space-1); }
+}
+@media (max-width: 52rem) {
+  .nav-toggle { display: block; }
+  .site-nav {
+    position: absolute; left: 0; right: 0; top: var(--header-h);
+    flex-direction: column; align-items: stretch; gap: var(--space-2);
+    padding: var(--space-2) 1.25rem var(--space-3); background: var(--paper);
+    border-bottom: 1px solid var(--rule); box-shadow: var(--shadow);
+    display: none;
+  }
+  .site-nav.is-open { display: flex; }
+  .site-nav ul { flex-direction: column; gap: 0; }
+  .site-nav li a { display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 40rem) {
+  .section { padding-block: var(--space-4); }
+  .hero { padding-block: var(--space-4); }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .form-wrap { padding: var(--space-3); }
+  .hero-actions .btn { width: 100%; }
+}
+
+/* 13. Reduced motion ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-bike .wheel { animation: none; }
+  * { transition: none !important; }
+}
